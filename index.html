@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Maker</title>
+  <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+    <div class="container">
+ 
+    <div class="left-panel">
+      <h1>WELCOME</h1>
+      <img src="https://i.pinimg.com/736x/b4/79/b6/b479b61e6bfe47f0e7adffa32cd9b4bb.jpg" alt="working on computer">
+    </div>
+
+ 
+    <div class="right-panel">
+      <h2>Hello,<br> we are delighted to welcome you. 🤝</h2>
+
+      
+      <form id="signupForm">
+
+        <div class="row">
+          <input type="text" placeholder="Name" required>
+        </div>
+
+        <div class="row">
+          <input type="email" id="email" placeholder="Email Address" required>
+        </div>
+
+        <div class="row">
+          <input type="password" placeholder="Password" required>
+        </div>
+
+        <div class="row">
+          <input type="password" placeholder="Repeat Password" required>
+        </div>
+
+        <label class="checkbox">
+          <input type="checkbox" required>
+          I agree <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+        </label>
+
+        <button type="submit" class="signup-btn">Sign Up</button>
+
+        <p id="error" style="color: red; display: none;">Email must be unique</p>
+
+        <br>
+        <center>
+          <p id="login-link">
+            Already have an account?
+            <a href='click.html'>click</a>
+          </p>
+        </center>
+
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <script src="signup.js"></script>
+</body>
+</html>

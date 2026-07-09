@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Resume</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif; }
+  body { background:#eef2f7; padding:30px; }
+
+  .cv-template {
+    max-width: 900px;
+    margin: auto;
+    background:#fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,.1);
+    display: grid;
+    grid-template-columns: 280px 1fr;
+  }
+
+  .cv-left {
+    background: linear-gradient(to top, #d4e0dd, #574b6e);
+    color: #fff;
+    padding: 35px 25px;
+    text-align:center;
+  }
+
+  .cv-left img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    object-fit: cover;
+    margin-bottom: 15px;
+  }
+
+  .cv-left h2 { font-size: 1.3em; margin-bottom: 5px; }
+  .cv-left p  { font-size: 0.85em; opacity:.9; margin-bottom:20px; word-break:break-word; }
+
+  .left-section { text-align:left; margin-top:20px; }
+  .left-section h4 {
+    font-size: 13px; letter-spacing: 1px; text-transform:uppercase;
+    border-bottom: 1px solid rgba(255,255,255,.4); padding-bottom:5px; margin-bottom:10px;
+  }
+
+  .badge-item {
+    display:inline-block; background:rgba(255,255,255,.2);
+    padding: 4px 10px; border-radius: 20px; font-size:.8em;
+    margin: 3px 4px 3px 0;
+  }
+
+  .cv-right { padding: 40px; }
+  .cv-right h1 { color:#574b6e; margin-bottom: 5px; }
+  .cv-right .tag { color:#999; margin-bottom: 25px; }
+
+  .section { margin-bottom: 25px; }
+  .section h3 {
+    color:#574b6e; font-size: 1.1em; border-bottom:2px solid #a1ded9;
+    display:inline-block; padding-bottom:4px; margin-bottom:10px;
+  }
+  .section p { color:#444; line-height:1.6; white-space:pre-line; }
+
+  .actions { max-width:900px; margin:20px auto 0; display:flex; gap:10px; justify-content:center; }
+  .actions button {
+    padding: 10px 25px; border:none; border-radius:8px; cursor:pointer;
+    background:#a1ded9; color:#574b6e; font-weight:700;
+  }
+  .actions button:hover { background:#84779e; color:#fff; }
+
+  @media print {
+    .actions { display:none; }
+    body { background:#fff; padding:0; }
+  }
+
+  @media (max-width: 700px) {
+    .cv-template { grid-template-columns: 1fr; }
+  }
+
+  /* ===== Dark Mode ===== */
+  body.dark-mode {
+    background: #121212;
+  }
+
+  body.dark-mode .cv-template {
+    background: #1e1e1e;
+    box-shadow: 0 20px 40px rgba(0,0,0,.5);
+  }
+
+  body.dark-mode .cv-right h1,
+  body.dark-mode .section h3 {
+    color: #c9b8e0;
+  }
+
+  body.dark-mode .cv-right .tag,
+  body.dark-mode .section p {
+    color: #ddd;
+  }
+
+  body.dark-mode .section h3 {
+    border-bottom-color: #7a6a95;
+  }
+
+  @media (max-width: 900px) {
+    .actions { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cv-template" id="resume">
+  <div class="cv-left">
+    <img id="r-img" src="https://via.placeholder.com/130" alt="Profile">
+    <h2 id="r-name">Name</h2>
+    <p id="r-email">email@example.com</p>
+    <p id="r-phone">+92 000 0000000</p>
+
+    <div class="left-section">
+      <h4>Skills</h4>
+      <div id="r-skills"></div>
+    </div>
+
+    <div class="left-section">
+      <h4>Languages</h4>
+      <div id="r-languages"></div>
+    </div>
+  </div>
+
+  <div class="cv-right">
+    <h1 id="r-name2">Name</h1>
+    <p class="tag">Professional Resume</p>
+
+    <div class="section">
+      <h3>About Me</h3>
+      <p id="r-about"></p>
+    </div>
+
+    <div class="section">
+      <h3>Education</h3>
+      <p id="r-education"></p>
+    </div>
+
+    <div class="section">
+      <h3>Work Experience</h3>
+      <p id="r-experience"></p>
+    </div>
+  </div>
+</div>
+
+<div class="actions">
+  <button id="darkBtn" onclick="document.body.classList.add('dark-mode')">Dark Mode</button>
+  <button onclick="window.print()">Download / Print</button>
+  <button onclick="window.location.href='cv.html'">Edit CV</button>
+  <button id="lightBtn" onclick="document.body.classList.remove('dark-mode')">Light Mode</button>
+</div>
+
+<script>
+  const cvData = JSON.parse(localStorage.getItem("cvData"));
+
+  if (!cvData) {
+    alert("Koi CV data nahi mila. Pehle form fill karein.");
+    window.location.href = "cv.html";
+  } else {
+    document.getElementById("r-name").textContent = cvData.name || "";
+    document.getElementById("r-name2").textContent = cvData.name || "";
+    document.getElementById("r-email").textContent = cvData.email || "";
+    document.getElementById("r-phone").textContent = cvData.phone || "";
+    document.getElementById("r-about").innerHTML = cvData.about || "";
+    document.getElementById("r-education").textContent = cvData.education || "";
+    document.getElementById("r-experience").textContent = cvData.experience || "";
+
+    if (cvData.image) {
+      document.getElementById("r-img").src = cvData.image;
+    }
+
+    const skillsBox = document.getElementById("r-skills");
+    (cvData.skills || []).forEach(s => {
+      skillsBox.innerHTML += `<span class="badge-item">${s}</span>`;
+    });
+
+    const langBox = document.getElementById("r-languages");
+    (cvData.languages || []).forEach(l => {
+      langBox.innerHTML += `<span class="badge-item">${l}</span>`;
+    });
+  }
+</script>
+
+</body>
+</html>
